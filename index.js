@@ -1,7 +1,10 @@
 const express=require("express")
 const dotenv=require("dotenv")
 const app=express()
+const router=require("./routes/router")
 dotenv.config()
-app.listen(() => {
-    console.log(`Server is running at port ${process.env.PORT}`)
+app.use(express.json())
+app.use("/test",router)
+app.listen(process.env.PORT, () => {
+    console.log(`Server is running on port ${process.env.PORT}`)
 })
