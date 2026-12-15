@@ -1,5 +1,6 @@
 const mongoose=require("mongoose")
 
+// Define Mongoose schema for application users
 const userSchmea=new mongoose.Schema({
     username:{
         type:String,
@@ -15,5 +16,7 @@ require:true
     }
 })
 
+// Compile and export the User model
 const userModel=mongoose.model("User",userSchmea)
+
 module.exports=userModel
