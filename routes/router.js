@@ -1,5 +1,5 @@
 const express=require("express")
-const { userRegister,userLogin,userLogout} = require("../controller/useReg")
+const { userRegister,userLogin,userLogout,userGetMe} = require("../controller/useReg")
 const router=express.Router()
 
 // Route: POST /api/register - Registers a new user account
@@ -13,9 +13,15 @@ router.post("/login",userLogin)
 router.get("/logout",userLogout)
 
 
+// Route: GET /api/userGetMe - Retrieves the profile information of the authenticated user
+router.get("/userGetMe",userGetMe)
+
+
+
 module.exports=router
 
 
 // request of userRegister is http://localhost:3000/api/register
 // request of userLogin is http://localhost:3000/api/login
 // request of userLogout is http://localhost:3000/api/logout
+// request of userGetMe is http://localhost:3000/api/userGetMe

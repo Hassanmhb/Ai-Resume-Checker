@@ -85,4 +85,18 @@ const userLogout = async (req, res) => {
   }
 };
 
-module.exports={userRegister,userLogin,userLogout}
+const userGetMe=async(req,res)=>{
+  try{
+  const user=await userModel.findById(req.user.id)
+
+  if(user){
+    return res.status(200).json({message:"user find",User:{id:user.id,name:user.name,email:user.email}})
+  }
+  }
+  catch(error){
+    return res.status(404).json({message:"User doest exist"})
+  }
+
+}
+
+module.exports={userRegister,userLogin,userLogout,userGetMe}
