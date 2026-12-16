@@ -7,6 +7,7 @@ const dotenv=require("dotenv")
 const app=express()
 const router=require("./routes/router")
 const connectdb=require("./dbConnection/dbconn")
+const cookieParser=require("cookie-parser")
 
 // Load environment variables from .env into process.env
 dotenv.config()
@@ -17,10 +18,15 @@ connectdb()
 // Parse incoming JSON request payloads
 app.use(express.json())
 
-// Mount authentication and general API routes under /route prefix
-app.use("/route",router)
+// Middleware to parse cookies from incoming requests
+app.use(cookieParser())
+
+
+// Mount authentication and general API routes under /api prefix
+app.use("/api",router)
 
 // Start HTTP server on configured port
-app.listen(process.env.PORT, () => {
-    console.log(`Server is running on port ${process.env.PORT}`)
+const port=process.env.PORT
+app.listen(port,() => {
+    console.log(`Server is running on port ${port}`)
 })

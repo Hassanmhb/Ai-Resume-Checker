@@ -19,7 +19,7 @@ const userRegister=async(req,res)=>{
 
 // Hash plain-text password before persisting to database
 const hashPassword=await bcrypt.hash(password,12)
-    const user=await user.create({
+    const user=await userModel.create({
         username,
         email,
         password:hashPassword
@@ -69,15 +69,20 @@ return res.status(201).json({message:"user Login successfull",user:{id:user.id,e
 
 }
 
-const userLogout=async(req,res)=>{
-const token=await req.cookies.token
-if(token){
-    await blackListModel.create({token})
-}
-res.clearCookie("token")
-return res.status(201).json({message:"User logout Succcessfully",User:{
-    id:user.id,name:user.name
-}})
-}
+const userLogout = async (req, res) => {
+  try {
+    const token = req.cookies.token;
+
+    if (token) {
+      await blackListModel.create({ token });
+    }
+
+    res.clearCookie("token");
+    return res.status(200).json({ message: "User logout Successfully" });
+  } catch (error) {
+    console.error("Logout error:", error);
+    return res.status(500).json({ message: "Logout failed" });
+  }
+};
 
 module.exports={userRegister,userLogin,userLogout}
