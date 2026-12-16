@@ -1,19 +1,20 @@
 const bcrypt=require("bcryptjs")
 const jwt = require('jsonwebtoken')
 const userModel = require('../model/userSchema')
+const blackListModel = require("../model/blackListSchema")
 
 // Handles new user registration, password hashing, and JWT cookie issuance
 const userRegister=async(req,res)=>{
     const {username,email,password}=req.body
     // Validate required input fields
     if (!username||!email||!password) {
-        return res.status(404).json({message:"Please enter your name and email"})
+        return res.status(400).json({message:"Please enter your name and email"})
     }
 
     // Prevent duplicate registrations for the same email
     const isUserExist=await userModel.findOne({email})
     if (isUserExist) {
-        return res.status(404).json({message:"User already exists"})
+        return res.status(400).json({message:"User already exists"})
     }
 
 // Hash plain-text password before persisting to database
@@ -68,6 +69,15 @@ return res.status(201).json({message:"user Login successfull",user:{id:user.id,e
 
 }
 
+const userLogout=async(req,res)=>{
+const token=await req.cookies.token
+if(token){
+    await blackListModel.create({token})
+}
+res.clearCookie("token")
+return res.status(201).json({message:"User logout Succcessfully",User:{
+    id:user.id,name:user.name
+}})
+}
 
-
-module.exports={userRegister,userLogin}
+module.exports={userRegister,userLogin,userLogout}
