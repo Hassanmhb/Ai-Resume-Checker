@@ -8,6 +8,7 @@ const app=express()
 const router=require("./routes/router")
 const connectdb=require("./dbConnection/dbconn")
 const cookieParser=require("cookie-parser")
+var cors = require('cors')
 
 // Load environment variables from .env into process.env
 dotenv.config()
@@ -21,9 +22,15 @@ app.use(express.json())
 // Middleware to parse cookies from incoming requests
 app.use(cookieParser())
 
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true
+}))
 
 // Mount authentication and general API routes under /api prefix
 app.use("/api",router)
+
+
 
 // Start HTTP server on configured port
 const port=process.env.PORT

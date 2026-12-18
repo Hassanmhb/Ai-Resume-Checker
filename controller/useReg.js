@@ -25,11 +25,11 @@ const hashPassword=await bcrypt.hash(password,12)
         password:hashPassword
     })
 
-// Sign JWT payload valid for 2 days
+// Sign JWT payload valid for 1 days
 const token=await jwt.sign(
     {id:user.id,name:user.username,email:user.email},
     process.env.JWT_SECRET_KEY,
-    {expiresIn:"2d"}
+    {expiresIn:"1d"}
 )
 res.cookie("token",token)
 
@@ -42,7 +42,7 @@ const userLogin=async(req,res)=>{
 
     // Ensure both email and password are provided
     if (!email||!password) {
-        return res.status(404).json({message:"Please enter your email and password"})
+        return res.status(400).json({message:"Please enter your email and password"})
     }
 
     // Look up user record by email
@@ -57,11 +57,11 @@ const userLogin=async(req,res)=>{
        return res.status(404).json({message:"User does not exist for this password"})
      }
 
-     // Issue 2-day JWT token upon successful authentication
+     // Issue 1-day JWT token upon successful authentication
      const token=await jwt.sign(
         {id:user.id,email:user.email},
         process.env.JWT_SECRET_KEY,
-       { expiresIn:"2d"}
+       { expiresIn:"1d"}
      )
      res.cookie("token",token)
 
