@@ -22,6 +22,9 @@ app.use(express.json())
 // Middleware to parse cookies from incoming requests
 app.use(cookieParser())
 
+
+// Enable CORS for requests from the frontend application running on localhost:5173
+
 app.use(cors({
     origin:"http://localhost:5173",
     credentials:true
