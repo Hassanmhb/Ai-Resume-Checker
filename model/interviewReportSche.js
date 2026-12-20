@@ -42,8 +42,6 @@ const behavioralQestionSchema=new mongoose.Schema({
 )
 
 
-
-
 const skillGapRoprtsSchema=new mongoose.Schema({
     skill:{
         type:String,
@@ -80,7 +78,7 @@ const preparationPlansSchema=new mongoose.Schema({
 
 
 
-const interviewRoprtsSchema=new mongoose.Schema({
+const interviewReportsSchema=new mongoose.Schema({
     sampleJobDescription:{
         type:String,
         required:[true,"Job Description Are required"]
@@ -98,13 +96,13 @@ const interviewRoprtsSchema=new mongoose.Schema({
         max:100
     },
     technicalQuestion:[technicalQuestionSchema],
-    behavioralQestion:[behavioralQestionSchema],
-    skillGapRoprts:[skillGapRoprtsSchema],
-    preparationPlansSchema:[preparationPlansSchema]
+    behavioralQuestion:[behavioralQestionSchema],
+    skillGapReports:[skillGapRoprtsSchema],
+    preparationPlans:[preparationPlansSchema]
 },{
     timestamps:true
 }
 )
 
-const interviewReportsModel= mongoose.model("interviewReport", interviewRoprtsSchema)
+const interviewReportsModel= mongoose.model("interviewReportGenerate", interviewReportsSchema)
 module.exports=interviewReportsModel;

@@ -1,20 +1,23 @@
+require("dotenv").config();
+
 const dns =require("dns")
 // Override DNS resolvers in non-production environments to avoid local DNS SRV/lookup issues with MongoDB
 if (process.env.NODE_ENV !== 'production') {
     dns.setServers(['8.8.8.8', '8.8.4.4']);}; 
 const express=require("express")
-const dotenv=require("dotenv")
 const app=express()
 const router=require("./routes/router")
 const connectdb=require("./dbConnection/dbconn")
+const testFun=require("./services/ai.service")
 const cookieParser=require("cookie-parser")
+
 var cors = require('cors')
 
 // Load environment variables from .env into process.env
-dotenv.config()
 
 // Initialize MongoDB database connection
 connectdb()
+testFun()
 
 // Parse incoming JSON request payloads
 app.use(express.json())
