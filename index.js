@@ -13,7 +13,6 @@ const cookieParser=require("cookie-parser")
 
 var cors = require('cors')
 
-// Load environment variables from .env into process.env
 
 // Initialize MongoDB database connection
 connectdb()
