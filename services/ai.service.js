@@ -89,7 +89,7 @@ const generateInterviewReport = async ({ resume, jobDescription, selfDescription
   try {
     // Request a structured JSON response from Gemini matching our Zod blueprint
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-helium",
       contents: prompt,
       config: {
         responseMimeType: "application/json",

@@ -5,6 +5,7 @@ const blackListModel = require("../model/blackListSchema")
 
 // Handles new user registration, password hashing, and JWT cookie issuance
 const userRegister=async(req,res)=>{
+  try{
     const {username,email,password}=req.body
     // Validate required input fields
     if (!username||!email||!password) {
@@ -31,13 +32,25 @@ const token=await jwt.sign(
     process.env.JWT_SECRET_KEY,
     {expiresIn:"1d"}
 )
-res.cookie("token",token)
+res.cookie("token",token,{
+  httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 24 * 60 * 60 * 1000
+})
 
 return res.status(201).json({message:"user register successfull",user:{id:user.id,user:user.username,email:user.email}})
+}
+catch(error){
+  console.error("Login error:", error);
+    return res.status(500).json({ message: "Internal server error during login" });
+  }
+
 }
 
 // Handles user sign-in by verifying credentials and setting auth cookie
 const userLogin=async(req,res)=>{
+  try{
     const{email,password}=req.body
 
     // Ensure both email and password are provided
@@ -48,13 +61,13 @@ const userLogin=async(req,res)=>{
     // Look up user record by email
     const user=await userModel.findOne({email})
     if (!user) {
-   return res.status(404).json({message:"User does not exist for this email"})
+   return res.status(401).json({message:"Invalid email or password"})
     }
 
     // Compare submitted password against stored bcrypt hash
     const matchPassword=await bcrypt.compare(password,user.password)
      if (!matchPassword) {
-       return res.status(404).json({message:"User does not exist for this password"})
+       return res.status(401).json({message:" Invalid email or password"})
      }
 
      // Issue 1-day JWT token upon successful authentication
@@ -63,10 +76,19 @@ const userLogin=async(req,res)=>{
         process.env.JWT_SECRET_KEY,
        { expiresIn:"1d"}
      )
-     res.cookie("token",token)
+     res.cookie("token",token,{
+      httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    maxAge: 24 * 60 * 60 * 1000
+     })
 
-return res.status(201).json({message:"user Login successfull",user:{id:user.id,email:user.email}})
-
+return res.status(200).json({message:"user Login successfull",user:{id:user.id,email:user.email}})
+    }
+    catch(error){
+      console.error("GetMe error:", error);
+    return res.status(500).json({ message: "Failed to fetch user details" })
+    }
 }
 
 const userLogout = async (req, res) => {

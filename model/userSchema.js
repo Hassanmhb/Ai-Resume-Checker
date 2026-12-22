@@ -12,7 +12,8 @@ require:true
     },
     password:{
         type:String,
-        unique:true
+        unique:true,
+        require:true
     }
 })
 

@@ -8,15 +8,25 @@ const express=require("express")
 const app=express()
 const router=require("./routes/router")
 const connectdb=require("./dbConnection/dbconn")
-const testFun=require("./services/ai.service")
+const { generateInterviewReport } = require("./services/ai.service");
+const {sampleResume, sampleSelfDescription, sampleJobDescription}=require("./services/temp")
 const cookieParser=require("cookie-parser")
 
-var cors = require('cors')
+var cors = require('cors');
 
 
 // Initialize MongoDB database connection
 connectdb()
-testFun()
+generateInterviewReport ({
+    resume:sampleResume,
+    description:sampleSelfDescription,
+    description:sampleJobDescription})
+    .then((report)=>{
+        console.log(JSON.stringify(report));
+        
+    }).catch((error)=>{
+        console.log("error",error.message)
+    })
 
 // Parse incoming JSON request payloads
 app.use(express.json())
