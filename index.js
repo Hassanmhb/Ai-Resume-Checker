@@ -7,6 +7,8 @@ if (process.env.NODE_ENV !== 'production') {
 const express=require("express")
 const app=express()
 const router=require("./routes/router")
+const interviewroute=require("./routes/interviewReportRoute")
+
 const connectdb=require("./dbConnection/dbconn")
 const { generateInterviewReport } = require("./services/ai.service");
 const {sampleResume, sampleSelfDescription, sampleJobDescription}=require("./services/temp")
@@ -44,6 +46,8 @@ app.use(cors({
 
 // Mount authentication and general API routes under /api prefix
 app.use("/api",router)
+app.use("/api/interviewRouter",interviewroute)
+
 
 
 
