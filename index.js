@@ -10,8 +10,6 @@ const router=require("./routes/router")
 const interviewroute=require("./routes/interviewReportRoute")
 
 const connectdb=require("./dbConnection/dbconn")
-const { generateInterviewReport } = require("./services/ai.service");
-const {sampleResume, sampleSelfDescription, sampleJobDescription}=require("./services/temp")
 const cookieParser=require("cookie-parser")
 
 var cors = require('cors');
@@ -19,16 +17,16 @@ var cors = require('cors');
 
 // Initialize MongoDB database connection
 connectdb()
-generateInterviewReport ({
-    resume:sampleResume,
-    description:sampleSelfDescription,
-    description:sampleJobDescription})
-    .then((report)=>{
-        console.log(JSON.stringify(report));
+// generateInterviewReport ({
+//     resume:sampleResume,
+//     description:sampleSelfDescription,
+//     description:sampleJobDescription})
+//     .then((report)=>{
+//         console.log(JSON.stringify(report));
         
-    }).catch((error)=>{
-        console.log("error",error.message)
-    })
+//     }).catch((error)=>{
+//         console.log("error",error.message)
+//     })
 
 // Parse incoming JSON request payloads
 app.use(express.json())
