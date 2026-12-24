@@ -4,8 +4,10 @@ const middlewareController=require("../middleware/authMiddleware")
 const upload=require("../middleware/fileUploadMiddleware")
 
 const interviewRouter=express.Router()
-// middlewareController if user login then it will pass upload function for pdf which will come pdf format 
-// Route: POST /api/interviewRouter/ - Logs out the current user and invalidates their token
+
+//IMPORTANT: Always keep middlewareController BEFORE upload.single("resume").
+// This blocks unauthenticated users before they can upload 3MB files into server RAM
+// Route: POST /api/interviewRouter/ 
 
 interviewRouter.post("/",middlewareController,upload.single("resume"),generateReportController)
 

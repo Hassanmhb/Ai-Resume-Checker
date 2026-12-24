@@ -61,7 +61,7 @@ const skillGapRoprtsSchema=new mongoose.Schema({
 
 const preparationPlansSchema=new mongoose.Schema({
     day:{
-        type:String,
+        type:Number,
   required:[true,"Day is required"]
     },
     focus:{
@@ -79,15 +79,15 @@ const preparationPlansSchema=new mongoose.Schema({
 
 
 const interviewReportsSchema=new mongoose.Schema({
-    sampleJobDescription:{
+    jobDescription:{
         type:String,
         required:[true,"Job Description Are required"]
 
     },
-    sampleResume:{
+    resume:{
         type:String
     },
-    sampleSelfDescription:{
+    selfDescription:{
         type:String
     },
     matchScore:{
@@ -95,10 +95,14 @@ const interviewReportsSchema=new mongoose.Schema({
         min:0,
         max:100
     },
-    technicalQuestion:[technicalQuestionSchema],
-    behavioralQuestion:[behavioralQestionSchema],
+    technicalQuestions:[technicalQuestionSchema],
+    behavioralQuestions:[behavioralQestionSchema],
     skillGapReports:[skillGapRoprtsSchema],
-    preparationPlans:[preparationPlansSchema]
+    preparationPlans:[preparationPlansSchema],
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"users"
+    }
 },{
     timestamps:true
 }

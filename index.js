@@ -17,16 +17,7 @@ var cors = require('cors');
 
 // Initialize MongoDB database connection
 connectdb()
-// generateInterviewReport ({
-//     resume:sampleResume,
-//     description:sampleSelfDescription,
-//     description:sampleJobDescription})
-//     .then((report)=>{
-//         console.log(JSON.stringify(report));
-        
-//     }).catch((error)=>{
-//         console.log("error",error.message)
-//     })
+
 
 // Parse incoming JSON request payloads
 app.use(express.json())
