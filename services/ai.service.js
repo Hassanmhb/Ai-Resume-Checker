@@ -64,6 +64,9 @@ const interviewReportZodSchema = z.object({
   preparationPlans: z
     .array(preparationPlanSchema)
     .describe("A 3 to 5 day structured interview preparation roadmap"),
+    title: z
+    .string()
+    .describe("A concise title for the interview report"),
 });
 
 // 3. Ai service function generates & validates the interview report

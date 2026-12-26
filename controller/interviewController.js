@@ -3,8 +3,14 @@ const {generateInterviewReport}=require("../services/ai.service");
 const interviewReportsModel = require('../model/interviewReportSche');
 const generateReportController=async (req,res)=>{
 try{
-  // Convert Node.js Buffer (req.file.buffer) into a standard Uint8Array byte array required by PDFParse  
-const resumeContent= await new PDFParse(Uint8Array.from((req.file.buffer))).getText()
+// Step 1: Convert Multer's raw Buffer into a Uint8Array (PDFParse requires this standard byte format)
+const pdfBytes = Uint8Array.from(req.file.buffer);
+
+// Step 2: Initialize the PDF parser with the converted bytes
+const parser = new PDFParse(pdfBytes);
+
+// Step 3: Extract readable plain text from the PDF to send to Gemini AI
+const resumeContent = await parser.getText();
 
 const {selfDescription,jobDescription}=req.body
 const generateAiReport=await generateInterviewReport({
@@ -43,4 +49,9 @@ const generateInterviewReportId=async(req,res)=>{
         interviewRepCheck
     })
 }
-module.exports={generateReportController,generateInterviewReportId}
+
+
+const getInterviewRepLoginUser=async(req,res)=>{
+const getuserReport=await interviewReportsModel.findOne({user:req.user.id}).sort({createdAt:-1})
+}
+module.exports={generateReportController,generateInterviewReportId,getInterviewRepLoginUser}

@@ -1,5 +1,5 @@
 const express=require("express")
-const {generateReportController,generateInterviewReportId}=require("../controller/interviewController")
+const {generateReportController,generateInterviewReportId,getInterviewRepLoginUser}=require("../controller/interviewController")
 const middlewareController=require("../middleware/authMiddleware")
 const upload=require("../middleware/fileUploadMiddleware")
 
@@ -13,4 +13,8 @@ interviewRouter.post("/",middlewareController,upload.single("resume"),generateRe
 
 
 interviewRouter.get("/:interviewId",middlewareController,generateInterviewReportId)
+
+
+interviewRouter.get("/",middlewareController,getInterviewRepLoginUser)
+
 module.exports=interviewRouter
