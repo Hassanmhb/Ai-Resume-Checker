@@ -30,4 +30,17 @@ catch(error){
     res.status(503).json({message:"Failed to generate report",error:error.message})
 }
 }
-module.exports={generateReportController}
+
+const generateInterviewReportId=async(req,res)=>{
+    const {interviewId}=req.params
+    const interviewRepCheck=await interviewReportsModel.findOne({id:interviewId,user:req.user.id})
+
+    if(!interviewRepCheck){
+        return res.status(404).json({message:"interviewReport not found"})
+    }
+
+    res.status(200).json({message:"interviewReport fetch successfully",
+        interviewRepCheck
+    })
+}
+module.exports={generateReportController,generateInterviewReportId}

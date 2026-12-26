@@ -107,12 +107,17 @@ const userLogout = async (req, res) => {
   }
 };
 // Get the current details user logged in using the JWT token from the cookie. If the user is authenticated, return their details; otherwise, return an error message.
-const userGetMe=async(req,res)=>{
+const userGetMe=async(req,res)=>{ 
+  try {
   const user=await userModel.findById(req.user.id)
 
 res.status(200).json({message:"user details fetched successfully",
   user:{id:user.id,username:user.username,email:user.email}}) 
 
 }
-
+catch(error){
+  console.error("GetMe error:", error);
+    return res.status(500).json({ message: "Failed to fetch user details" })
+}
+}
 module.exports={userRegister,userLogin,userLogout,userGetMe}

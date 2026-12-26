@@ -38,8 +38,6 @@ app.use("/api",router)
 app.use("/api/interviewRouter",interviewroute)
 
 
-
-
 // Start HTTP server on configured port
 const port=process.env.PORT
 app.listen(port,() => {

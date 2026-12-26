@@ -16,7 +16,7 @@ return res.status(401).json({ message: "Token is blacklisted. Please login again
 
 
        // Verify signature and extract user payload
-       const decoded=jwt.verify(token, process.env.JWT_SECRET_KEY)       // Attach decoded user data to req for downstream controllers
+       const decoded=jwt.verify(token, process.env.JWT_SECRET_KEY)     // Attach decoded user data to req for downstream controllers
        req.user=decoded
 
        // Move on to the next middleware or route handler
